@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nước Sâm Cô Ba | Since 1989</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #315b3b;
+  --dark: #203c29;
+  --cream: #f8f5e9;
+  --yellow: #e9c875;
+  --text: #343c2e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+nav {
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: var(--green);
+  font-weight: bold;
+}
+
+nav a {
+  color: var(--green);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(22,48,29,.78), rgba(22,48,29,.12)),
+    url('hinh-1-banner.jpg') center/cover no-repeat;
+  padding: 80px 10%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 570px;
+}
+
+.hero small {
+  color: var(--yellow);
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.hero p {
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  background: var(--yellow);
+  color: var(--dark);
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 30px;
+  transition: .3s;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+section { padding: 75px 9%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title small {
+  color: #9b8046;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.section-title h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  color: var(--green);
+  margin-top: 8px;
+}
+
+/* PRODUCTS */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,.06);
+}
+
+.product-card img {
+  height: 300px;
+}
+
+.product-info { padding: 25px; }
+
+.product-info h3 {
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+}
+
+.product-info p {
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.tag {
+  display: inline-block;
+  background: #edf1e5;
+  color: var(--green);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* INGREDIENTS */
+
+.ingredients {
+  background: #e9eddf;
+  text-align: center;
+}
+
+.ingredient-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.ingredient {
+  background: white;
+  padding: 15px 23px;
+  border-radius: 30px;
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* STORY */
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.story img {
+  height: 420px;
+  border-radius: 20px;
+}
+
+.story h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  color: var(--green);
+  margin: 12px 0 20px;
+}
+
+/* PASSPORT */
+
+.passport {
+  background: var(--green);
+  color: white;
+  text-align: center;
+}
+
+.passport .section-title h2 { color: white; }
+
+.passport p { color: #e1e9db; }
+
+.stamps {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 35px auto;
+}
+
+.stamp {
+  width: 65px;
+  height: 65px;
+  border: 2px dashed var(--yellow);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.stamp:last-child {
+  background: var(--yellow);
+  color: var(--dark);
+  border: none;
+}
+
+/* PRICES */
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.price-item {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.price-item strong { color: var(--green); }
+
+.price-item span {
+  color: #9a783b;
+  font-weight: 700;
+}
+
+/* CTA */
+
+.cta {
+  text-align: center;
+  background: #e9eddf;
+}
+
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: var(--green);
+  margin-bottom: 15px;
+}
+
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 40px 9%;
+  text-align: center;
+}
+
+footer h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--yellow);
+  margin-bottom: 10px;
+}
+
+footer p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+  nav { padding: 15px 5%; }
+  nav a { margin-left: 8px; font-size: 11px; }
+  .hero { min-height: 430px; padding: 55px 7%; }
+  .products, .story, .price-grid {
+    grid-template-columns: 1fr;
+  }
+  .story img { height: 300px; }
+  section { padding: 55px 7%; }
+  .section-title h2 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<nav>
+  <div class="logo">Nước Sâm Cô Ba</div>
+  <div>
+    <a href="#products">Sản phẩm</a>
+    <a href="#story">Câu chuyện</a>
+    <a href="#passport">Tích điểm</a>
+  </div>
+</nav>
+
+<!-- BANNER: HÌNH 1 -->
+<header class="hero">
+  <div class="hero-content">
+    <small>SINCE 1989 · 116 ĐINH TIÊN HOÀNG</small>
+    <h1>Một chút thanh mát, một chút thân quen.</h1>
+    <p>
+      Hương vị nước sâm truyền thống được gìn giữ
+      qua nhiều thế hệ. Thanh mát, ngọt nhẹ và gần gũi
+      trong từng chai nước.
+    </p>
+    <a href="#products" class="btn">Khám phá sản phẩm</a>
+  </div>
+</header>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-title">
+    <small>OUR PRODUCTS</small>
+    <h2>Hai hương vị thân quen</h2>
+    <p>Khám phá sự thanh mát từ những nguyên liệu tự nhiên.</p>
+  </div>
+
+  <div class="products">
+
+    <!-- HÌNH 2 -->
+    <div class="product-card">
+      <img src="hinh-2.jpg" alt="Nước sâm bông cúc">
+      <div class="product-info">
+        <span class="tag">CHRYSANTHEMUM</span>
+        <h3>Nước sâm bông cúc</h3>
+        <p>
+          Hương thơm dịu nhẹ của hoa cúc,
+          mang đến cảm giác thanh mát và dễ uống.
+        </p>
+        <strong>16.000đ / chai nhỏ</strong>
+      </div>
+    </div>
+
+    <!-- HÌNH 3 -->
+    <div class="product-card">
+      <img src="hinh-3.jpg" alt="Nước sâm rong biển">
+      <div class="product-info">
+        <span class="tag">SEAWEED</span>
+        <h3>Nước sâm rong biển</h3>
+        <p>
+          Hương vị rong biển đặc trưng kết hợp
+          cùng vị ngọt nhẹ, tạo nên thức uống thanh mát.
+        </p>
+        <strong>16.000đ / chai nhỏ</strong>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients">
+  <div class="section-title">
+    <small>WHAT'S INSIDE?</small>
+    <h2>Nguyên liệu từ thiên nhiên</h2>
+    <p>
+      Những nguyên liệu quen thuộc góp phần tạo nên
+      hương vị đặc trưng của nước sâm.
+    </p>
+  </div>
+
+  <div class="ingredient-list">
+    <div class="ingredient">🌼 Hoa cúc</div>
+    <div class="ingredient">🌿 Thảo mộc</div>
+    <div class="ingredient">🌊 Rong biển</div>
+    <div class="ingredient">🍃 Nguyên liệu thực vật</div>
+  </div>
+
+  <p style="margin-top:25px;font-size:13px">
+    Vị thanh mát · Ngọt nhẹ · Light and mildly sweet
+  </p>
+</section>
+
+<!-- BRAND STORY: HÌNH 4 -->
+<section id="story">
+  <div class="story">
+    <img src="hinh-4.jpg" alt="Câu chuyện Nước Sâm Cô Ba">
+
+    <div>
+      <small style="color:#9b8046;letter-spacing:3px">
+        OUR STORY
+      </small>
+      <h2>Gìn giữ hương vị từ năm 1989</h2>
+      <p>
+        Cô Ba has brewed nước sâm on the same corner
+        since 1989, with the same family recipe.
+      </p>
+      <p style="margin-top:15px">
+        Từ một góc phố quen thuộc tại 116 Đinh Tiên Hoàng,
+        Nước Sâm Cô Ba mang đến hương vị truyền thống
+        được gìn giữ qua năm tháng.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SAM PASSPORT -->
+<section class="passport" id="passport">
+  <div class="section-title">
+    <small style="color:#e9c875">LOYALTY PROGRAM</small>
+    <h2>Sâm Passport</h2>
+    <p>Thưởng thức nước sâm – Tích dấu yêu thương!</p>
+  </div>
+
+  <h3>MUA 5 CHAI NHỎ, TẶNG 1 CHAI</h3>
+
+  <div class="stamps">
+    <div class="stamp">01</div>
+    <div class="stamp">02</div>
+    <div class="stamp">03</div>
+    <div class="stamp">04</div>
+    <div class="stamp">05</div>
+    <div class="stamp">🎁</div>
+  </div>
+
+  <p>
+    Đưa màn hình Sâm Passport tại quầy 116 Đinh Tiên Hoàng
+    để được đóng dấu khi mua hàng.
+  </p>
+
+  <p style="margin-top:12px;font-size:12px">
+    Áp dụng cho chai nhỏ. Vui lòng xác nhận thời hạn
+    và điều kiện chương trình tại cửa hàng.
+  </p>
+</section>
+
+<!-- PRICE -->
+<section id="prices">
+  <div class="section-title">
+    <small>OUR MENU</small>
+    <h2>Bảng giá</h2>
+  </div>
+
+  <div class="price-grid">
+    <div class="price-item">
+      <strong>Small Bottle</strong>
+      <span>16.000đ</span>
+    </div>
+
+    <div class="price-item">
+      <strong>Large Bottle</strong>
+      <span>25.000đ</span>
+    </div>
+
+    <div class="price-item">
+      <strong>Buddy Deal (2 chai nhỏ)</strong>
+      <span>28–30k</span>
+    </div>
+
+    <div class="price-item">
+      <strong>Discovery Set (2 vị)</strong>
+      <span>Liên hệ</span>
+    </div>
+  </div>
+</section>
+
+<!-- SURVEY & CTA -->
+<section class="cta">
+  <h2>Let's stay connected!</h2>
+  <p>
+    Bạn yêu thích hương vị nào nhất?
+    Chia sẻ trải nghiệm để Cô Ba phục vụ bạn tốt hơn nhé!
+  </p>
+
+  <a href="#" class="btn" style="margin-top:25px">
+    Share Your Feedback
+  </a>
+
+  <p style="margin-top:35px;font-size:14px">
+    Theo dõi chúng mình để cập nhật những điều thú vị!
+  </p>
+
+  <a href="https://www.tiktok.com/" target="_blank"
+     class="btn" style="margin-top:15px">
+    Follow us on TikTok ▶
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h2>Nước Sâm Cô Ba</h2>
+  <p>Since 1989 · 116 Đinh Tiên Hoàng</p>
+  <p>Traditional Taste · Natural Refreshment</p>
+  <p style="margin-top:20px;color:#d7d9ca">
+    © 2026 Nước Sâm Cô Ba. All rights reserved.
+  </p>
+</footer>
+
+</body>
+</html>
